@@ -1,14 +1,19 @@
-🏗 System Architecture & Database Schema Specification
-Project: Library Room Booker & Learning Rewards System
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><response-element class="no-md" ng-version="0.0.0-PLACEHOLDER" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><code-block _nghost-ng-c3333037362="" class="ng-tns-c3333037362-1056 enable-luminous-code-block ng-star-inserted" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><div _ngcontent-ng-c3333037362="" class="code-block ng-tns-c3333037362-1056 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" jslog="223238;track:impression,attention;BardVeMetadataKey:W1sicl80NmFiMjYyNmU1NjAxNzU2IiwiY19mYzE3YjBmOTIwNDdhMWIwIixudWxsLCJyY19hMzMyOGNiNDMyMmM4YWU5IixudWxsLG51bGwsImttIixudWxsLDEsbnVsbCxudWxsLDEsMF1d" data-hveid="0" decode-data-ved="1" data-ved="0CAAQhtANahgKEwiAt-Tu0JKXAxUAAAAAHQAAAAAQ4xg" style="display: block; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><div _ngcontent-ng-c3333037362="" class="formatted-code-block-internal-container ng-tns-c3333037362-1056" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><div _ngcontent-ng-c3333037362="" class="animated-opacity ng-tns-c3333037362-1056" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><pre _ngcontent-ng-c3333037362="" class="ng-tns-c3333037362-1056" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><code _ngcontent-ng-c3333037362="" role="text" data-test-id="code-content" class="code-container formatted ng-tns-c3333037362-1056" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="hljs-section" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"># 🏗 System Architecture &amp; Database Schema Specification</span>
 
-Prepared by: Va Many (Project Manager)
+<span class="hljs-strong" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">**Project:**</span> Library Room Booker &amp; Learning Rewards System  
+<span class="hljs-strong" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">**Prepared by:**</span> Va Many (Project Manager)
 
-1. System Architecture Diagram
-ប្រព័ន្ធត្រូវទាក់ទងគ្នាជា ៤ ផ្នែកចម្បង៖
+---
+
+<span class="hljs-section" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">## 1. System Architecture Diagram</span>
+
+<span class="hljs-code" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">```text
 +-------------------------------------------------------------------+
 |                     Client Layer (Frontend)                       |
 |   - Mobile/Web Application (React / React Native)                 |
-|   - Interactive Floor Plan UI & Dynamic QR Code Scanner           |
+|   - Interactive Floor Plan UI &amp; Dynamic QR Code Scanner           |
 +-------------------------------------------------------------------+
                                 │
                                 │ REST API / HTTPS
@@ -16,9 +21,9 @@ Prepared by: Va Many (Project Manager)
 +-------------------------------------------------------------------+
 |                    Application Layer (Backend)                    |
 |   - Node.js / Express API Gateway                                 |
-|   - JWT Authentication & Authorization Middleware                 |
+|   - JWT Authentication &amp; Authorization Middleware                 |
 |   - Dynamic QR Verification Service                               |
-|   - Gamification & Point Allocation Logic Engine                  |
+|   - Gamification &amp; Point Allocation Logic Engine                  |
 +-------------------------------------------------------------------+
                 │                                   │
                 ▼                                   ▼
@@ -28,28 +33,7 @@ Prepared by: Va Many (Project Manager)
 |  - Persistent Storage for     |   |  - Auto-Cancel 15m Unchecked  |
 |    Users, Books, Bookings     |   |  - Expire 24h Book Holds      |
 +-------------------------------+   +-------------------------------+
-2. Entity-Relationship Breakdown (Core Entities)
-១. Users: ផ្ទុកព័ត៌មានគណនីនិស្សិត បុគ្គលិក និង Admin
-
-២. Rooms: ផ្ទុកព័ត៌មានបន្ទប់សិក្សា ទីតាំង និងស្ថានភាពបន្ទប់
-
-៣. Bookings: ផ្ទុកទិន្នន័យការកក់បន្ទប់ កូដ QR Dynamic និងស្ថានភាព Check-in
-
-៤. Books: ផ្ទុកបញ្ជីសៀវភៅ លេខ ISBN និងចំនួនស្តុក
-
-៥. BookReservations: ផ្ទុកការ Hold សៀវភៅទុក ២៤ ម៉ោង
-
-៦. BorrowLogs: ផ្ទុកប្រវត្តិខ្ចី-សងសៀវភៅ និងកាលបរិច្ឆេទ Due Date
-
-៧. PointTransactions: ផ្ទុកប្រវត្តិការបូក/ដកពិន្ទុរបស់អ្នកប្រើប្រាស់
-
-៨. Certificates: ផ្ទុកទិន្នន័យ e-Certificate ដែលនិស្សិតដោះដូរបាន
-
-3. Detailed Database Schema Definition
-3.1 Table: users
-<html>
-<body>
-<!--StartFragment--><html><head></head><body>
+</span></code></pre><!----></div></div></div><!----><!----><!----></code-block><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----></response-element><h2 data-path-to-node="4" style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">2. Entity-Relationship Breakdown (Core Entities)</h2><ol start="1" data-path-to-node="5" style="padding-inline-start: 32px; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p data-path-to-node="5,0,0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><b data-path-to-node="5,0,0" data-index-in-node="0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><code data-path-to-node="5,0,0" data-index-in-node="0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">Users</code></b>: ផ្ទុកព័ត៌មានគណនីនិស្សិត បុគ្គលិក និង Admin</p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p data-path-to-node="5,1,0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><b data-path-to-node="5,1,0" data-index-in-node="0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><code data-path-to-node="5,1,0" data-index-in-node="0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">Rooms</code></b>: ផ្ទុកព័ត៌មានបន្ទប់សិក្សា ទីតាំង និងស្ថានភាពបន្ទប់</p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p data-path-to-node="5,2,0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><b data-path-to-node="5,2,0" data-index-in-node="0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><code data-path-to-node="5,2,0" data-index-in-node="0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">Bookings</code></b>: ផ្ទុកទិន្នន័យការកក់បន្ទប់ កូដ QR Dynamic និងស្ថានភាព Check-in</p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p data-path-to-node="5,3,0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><b data-path-to-node="5,3,0" data-index-in-node="0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><code data-path-to-node="5,3,0" data-index-in-node="0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">Books</code></b>: ផ្ទុកបញ្ជីសៀវភៅ លេខ ISBN និងចំនួនស្តុក</p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p data-path-to-node="5,4,0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><b data-path-to-node="5,4,0" data-index-in-node="0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><code data-path-to-node="5,4,0" data-index-in-node="0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">BookReservations</code></b>: ផ្ទុកការ Hold សៀវភៅទុក ២៤ ម៉ោង</p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p data-path-to-node="5,5,0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><b data-path-to-node="5,5,0" data-index-in-node="0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><code data-path-to-node="5,5,0" data-index-in-node="0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">BorrowLogs</code></b>: ផ្ទុកប្រវត្តិខ្ចី-សងសៀវភៅ និងកាលបរិច្ឆេទ Due Date</p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p data-path-to-node="5,6,0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><b data-path-to-node="5,6,0" data-index-in-node="0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><code data-path-to-node="5,6,0" data-index-in-node="0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">PointTransactions</code></b>: ផ្ទុកប្រវត្តិការបូក/ដកពិន្ទុរបស់អ្នកប្រើប្រាស់</p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p data-path-to-node="5,7,0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><b data-path-to-node="5,7,0" data-index-in-node="0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><code data-path-to-node="5,7,0" data-index-in-node="0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">Certificates</code></b>: ផ្ទុកទិន្នន័យ e-Certificate ដែលនិស្សិតដោះដូរបាន</p></li></ol><h2 data-path-to-node="7" style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">3. Detailed Database Schema Definition</h2><h3 data-path-to-node="8" style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">3.1 Table: <code data-path-to-node="8" data-index-in-node="11" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">users</code></h3>
 Field Name | Data Type | Constraints | Description
 -- | -- | -- | --
 id | UUID | PRIMARY KEY, Default: gen_random_uuid() | អត្តសញ្ញាណអ្នកប្រើប្រាស់
@@ -60,122 +44,6 @@ role | ENUM | NOT NULL ('STUDENT', 'LIBRARIAN', 'ADMIN') | តួនាទីក
 total_points | INTEGER | DEFAULT 0 | ពិន្ទុសរុបបច្ចុប្បន្ន
 created_at | TIMESTAMP | DEFAULT CURRENT_TIMESTAMP | កាលបរិច្ឆេទបង្កើត
 
-</body></html><!--EndFragment-->
+<h2 data-path-to-node="25" style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">4. System Data Flow &amp; Integration Pipelines</h2><h3 data-path-to-node="26" style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">4.1 Room Check-in &amp; Auto-Cancellation Pipeline</h3><ol start="1" data-path-to-node="27" style="padding-inline-start: 32px; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p data-path-to-node="27,0,0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><b data-path-to-node="27,0,0" data-index-in-node="0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">Booking Trigger:</b> និស្សិតកក់បន្ទប់ ➔ ប្រព័ន្ធបង្កើត <code data-path-to-node="27,0,0" data-index-in-node="51" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">Booking</code> (status: <code data-path-to-node="27,0,0" data-index-in-node="68" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">PENDING</code>) និងបង្កើត <code data-path-to-node="27,0,0" data-index-in-node="87" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">qr_code_hash</code>។</p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p data-path-to-node="27,1,0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><b data-path-to-node="27,1,0" data-index-in-node="0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">Check-in Window:</b> និស្សិតទៅដល់បន្ទប់ក្នុងរយៈពេល <b data-path-to-node="27,1,0" data-index-in-node="47" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">១៥ នាទី</b> ➔ Scan QR Code ➔ API ផ្ទៀងផ្ទាត់កូដ ➔ ប្តូរ Status ទៅ <code data-path-to-node="27,1,0" data-index-in-node="109" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">CHECKED_IN</code> ➔ Trigger បន្ថែម <b data-path-to-node="27,1,0" data-index-in-node="137" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">+10 Points</b> ក្នុង <code data-path-to-node="27,1,0" data-index-in-node="154" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">point_transactions</code> &amp; <code data-path-to-node="27,1,0" data-index-in-node="175" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">users</code>។</p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p data-path-to-node="27,2,0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><b data-path-to-node="27,2,0" data-index-in-node="0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">Cron Job Cancel Trigger:</b> Cron Job ដើររៀងរាល់ ១ នាទី ➔ ស្វែងរក Booking ណាដែលហួស ១៥ នាទីហើយនៅតែ <code data-path-to-node="27,2,0" data-index-in-node="94" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">PENDING</code> ➔ ប្តូរ Status ទៅ <code data-path-to-node="27,2,0" data-index-in-node="120" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">EXPIRED</code> ➔ Release បន្ទប់ ➔ Trigger ដក <b data-path-to-node="27,2,0" data-index-in-node="158" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">-15 Points</b> (Ghost Booking Penalty)។</p></li></ol><h3 data-path-to-node="28" style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">4.2 24-Hour Book Hold Pipeline</h3><ol start="1" data-path-to-node="29" style="padding-inline-start: 32px; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p data-path-to-node="29,0,0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><b data-path-to-node="29,0,0" data-index-in-node="0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">Hold Trigger:</b> និស្សិតចុច Reserve សៀវភៅ ➔ កាត់ស្តុក <code data-path-to-node="29,0,0" data-index-in-node="51" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">available_copies = available_copies - 1</code> ➔ បង្កើត <code data-path-to-node="29,0,0" data-index-in-node="100" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">book_reservations</code> (status: <code data-path-to-node="29,0,0" data-index-in-node="127" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">HOLDING</code>, <code data-path-to-node="29,0,0" data-index-in-node="136" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">hold_until</code> = 24 ម៉ោងបន្ទាប់)។</p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p data-path-to-node="29,1,0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><b data-path-to-node="29,1,0" data-index-in-node="0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">Fulfillment:</b> និស្សិតទៅយកសៀវភៅនៅបណ្ណាល័យ ➔ បណ្ណារក្ស Confirm ➔ ប្តូរ status ទៅ <code data-path-to-node="29,1,0" data-index-in-node="78" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">FULFILLED</code> ➔ បង្កើតកំណត់ត្រាក្នុង <code data-path-to-node="29,1,0" data-index-in-node="111" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">borrow_logs</code>។</p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p data-path-to-node="29,2,0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><b data-path-to-node="29,2,0" data-index-in-node="0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">Cron Job Expire Trigger:</b> Cron Job ដើររៀងរាល់ ១ ម៉ោង ➔ បើហួស ២៤ ម៉ោង ហើយ status នៅតែ <code data-path-to-node="29,2,0" data-index-in-node="84" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">HOLDING</code> ➔ ប្តូរទៅ <code data-path-to-node="29,2,0" data-index-in-node="102" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">EXPIRED</code> ➔ បង្វិលស្តុក <code data-path-to-node="29,2,0" data-index-in-node="124" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">available_copies = available_copies + 1</code>។</p></li></ol></body></html><!--EndFragment-->
 </body>
 </html>
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h3 data-path-to-node="23" style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">3.2 Table: <code data-path-to-node="23" data-index-in-node="11" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">rooms</code></h3>
-Field Name | Data Type | Constraints | Description
--- | -- | -- | --
-id | UUID | PRIMARY KEY | អត្តសញ្ញាណបន្ទប់
-room_name | VARCHAR(50) | UNIQUE, NOT NULL | ឈ្មោះបន្ទប់
-capacity | INTEGER | NOT NULL | ចំនួនមនុស្សអាចចុះ
-status | ENUM | DEFAULT 'AVAILABLE' ('AVAILABLE', 'MAINTENANCE') | ស្ថានភាពបន្ទប់
-coordinates | JSONB | NULLABLE | កូអរដោនេលើ Interactive Map
-
-</body></html><!--EndFragment-->
-</body>
-</html>
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h3 data-path-to-node="25" style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">3.3 Table: <code data-path-to-node="25" data-index-in-node="11" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">bookings</code></h3>
-Field Name | Data Type | Constraints | Description
--- | -- | -- | --
-id | UUID | PRIMARY KEY | អត្តសញ្ញាណការកក់
-user_id | UUID | FOREIGN KEY (users.id) | និស្សិតដែលកក់
-room_id | UUID | FOREIGN KEY (rooms.id) | បន្ទប់ដែលត្រូវកក់
-start_time | TIMESTAMP | NOT NULL | ម៉ោងចាប់ផ្តើម
-end_time | TIMESTAMP | NOT NULL | ម៉ោងបញ្ចប់
-qr_code_hash | VARCHAR(255) | NOT NULL | កូដ Dynamic QR សម្រាប់ Check-in
-status | ENUM | DEFAULT 'PENDING' ('PENDING', 'CHECKED_IN', 'CANCELLED', 'EXPIRED')
-
-</body></html><!--EndFragment-->
-</body>
-</html>
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h3 data-path-to-node="27" style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">3.4 Table: <code data-path-to-node="27" data-index-in-node="11" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">books</code></h3>
-Field Name | Data Type | Constraints | Description
--- | -- | -- | --
-id | UUID | PRIMARY KEY | អត្តសញ្ញាណសៀវភៅ
-title | VARCHAR(255) | NOT NULL | ចំណងជើងសៀវភៅ
-author | VARCHAR(150) | NOT NULL | ឈ្មោះអ្នកនិពន្ធ
-isbn | VARCHAR(20) | UNIQUE, NOT NULL | លេខសម្គាល់ ISBN
-total_copies | INTEGER | NOT NULL, DEFAULT 1 | ចំនួនស្តុកសរុប
-available_copies | INTEGER | NOT NULL | ចំនួនស្តុកទំនេរ
-
-</body></html><!--EndFragment-->
-</body>
-</html>
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h3 data-path-to-node="29" style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">3.5 Table: <code data-path-to-node="29" data-index-in-node="11" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">book_reservations</code></h3>
-Field Name | Data Type | Constraints | Description
--- | -- | -- | --
-id | UUID | PRIMARY KEY | អត្តសញ្ញាណការ Hold
-user_id | UUID | FOREIGN KEY (users.id) | និស្សិតដែល Hold
-book_id | UUID | FOREIGN KEY (books.id) | សៀវភៅដែលត្រូវ Hold
-hold_until | TIMESTAMP | NOT NULL | ផុតកំណត់ ២៤ ម៉ោង
-status | ENUM | DEFAULT 'HOLDING' ('HOLDING', 'FULFILLED', 'EXPIRED') | ស្ថានភាព Hold
-
-</body></html><!--EndFragment-->
-</body>
-</html>
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h3 data-path-to-node="31" style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">3.6 Table: <code data-path-to-node="31" data-index-in-node="11" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">borrow_logs</code></h3>
-Field Name | Data Type | Constraints | Description
--- | -- | -- | --
-id | UUID | PRIMARY KEY | អត្តសញ្ញាណប្រវត្តិខ្ចី
-user_id | UUID | FOREIGN KEY (users.id) | និស្សិតខ្ចី
-book_id | UUID | FOREIGN KEY (books.id) | សៀវភៅដែលខ្ចី
-borrowed_at | TIMESTAMP | DEFAULT CURRENT_TIMESTAMP | កាលបរិច្ឆេទខ្ចី
-due_date | TIMESTAMP | NOT NULL | កាលបរិច្ឆេទត្រូវសង
-returned_at | TIMESTAMP | NULLABLE | កាលបរិច្ឆេទសងជាក់ស្តែង
-
-</body></html><!--EndFragment-->
-</body>
-</html>
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h3 data-path-to-node="33" style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">3.7 Table: <code data-path-to-node="33" data-index-in-node="11" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">point_transactions</code></h3>
-Field Name | Data Type | Constraints | Description
--- | -- | -- | --
-id | UUID | PRIMARY KEY | អត្តសញ្ញាណប្រតិបត្តិការពិន្ទុ
-user_id | UUID | FOREIGN KEY (users.id) | និស្សិតទទួលបាន/បាត់បង់ពិន្ទុ
-points | INTEGER | NOT NULL | ចំនួនពិន្ទុ (+10, -15, ...)
-reason | VARCHAR(255) | NOT NULL | មូលហេតុ (ឧ. "Room Check-in", "Ghost Booking")
-created_at | TIMESTAMP | DEFAULT CURRENT_TIMESTAMP | ម៉ោងប្រតិបត្តិការ
-
-</body></html><!--EndFragment-->
-</body>
-</html>
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h3 data-path-to-node="35" style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">3.8 Table: <code data-path-to-node="35" data-index-in-node="11" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">certificates</code></h3>
-Field Name | Data Type | Constraints | Description
--- | -- | -- | --
-id | UUID | PRIMARY KEY | អត្តសញ្ញាណវិញ្ញាបនបត្រ
-user_id | UUID | FOREIGN KEY (users.id) | និស្សិតដែលទទួលបាន
-cert_type | VARCHAR(100) | NOT NULL | ប្រភេទ (ឧ. "Top Reader")
-issued_at | TIMESTAMP | DEFAULT CURRENT_TIMESTAMP | កាលបរិច្ឆេទចេញ
-cert_url | VARCHAR(255) | NOT NULL | Link ទាញយក PDF/Image
-
-</body></html><!--EndFragment-->
-</body>
-</html>
-4. System Data Flow & Integration Pipelines
-4.1 Room Check-in & Auto-Cancellation Pipeline
-Booking Trigger: និស្សិតកក់បន្ទប់ ➔ ប្រព័ន្ធបង្កើត Booking (status: PENDING) និងបង្កើត qr_code_hash។
-
-Check-in Window: និស្សិតទៅដល់បន្ទប់ក្នុងរយ:ពេល ១៥ នាទី ➔ Scan QR Code ➔ API ផ្ទៀងផ្ទាត់កូដ ➔ ប្តូរ Status ទៅ CHECKED_IN ➔ Trigger បន្ថែម +10 Points ក្នុង point_transactions & users។
-
-Cron Job Cancel Trigger: Cron Job ដើររៀងរាល់ ១ នាទី ➔ ស្វែងរក Booking ណាដែលហួស ១៥ នាទីហើយនៅតែ PENDING ➔ ប្តូរ Status ទៅ EXPIRED ➔ Release បន្ទប់ ➔ Trigger ដក -15 Points (Ghost Booking Penalty)។
-
-4.2 24-Hour Book Hold Pipeline
-Hold Trigger: និស្សិតចុច Reserve សៀវភៅ ➔ កាត់ស្តុក available_copies = available_copies - 1 ➔ បង្កើត book_reservations (status: HOLDING, hold_until = 24 ម៉ោងបន្ទាប់)។
-
-Fulfillment: និស្សិតទៅយកសៀវភៅនៅបណ្ណាល័យ ➔ បណ្ណារក្ស Confirm ➔ ប្តូរ status ទៅ FULFILLED ➔ បង្កើតកំណត់ត្រាក្នុង borrow_logs។
-
-Cron Job Expire Trigger: Cron Job ដើររៀងរាល់ ១ ម៉ោង ➔ បើហួស ២៤ ម៉ោង ហើយ status នៅតែ HOLDING ➔ ប្តូរទៅ EXPIRED ➔ បង្វិលស្តុក available_copies = available_copies + 1។
