@@ -12,7 +12,7 @@
 <span class="hljs-code" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">```text
 +-------------------------------------------------------------------+
 |                     Client Layer (Frontend)                       |
-|   - Mobile/Web Application (React / React Native)                 |
+|   - Mobile/Web Application (vue)                 |
 |   - Interactive Floor Plan UI &amp; Dynamic QR Code Scanner           |
 +-------------------------------------------------------------------+
                                 │
