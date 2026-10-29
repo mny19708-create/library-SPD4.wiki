@@ -59,27 +59,25 @@ CREATE TABLE IF NOT EXISTS books (
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
 );
 ```
-</span></code></pre><!----></div></div></div><!----><!----><!----></code-block><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----></response-element><h2 data-path-to-node="3" class="" style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">3. RESTful API Documentation</h2><h3 data-path-to-node="4" class="" style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">3.1. Auth Endpoints (<code data-path-to-node="4" data-index-in-node="21" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">/api/auth</code>)</h3>
-Method | Endpoint | Description | Request Body | Response
--- | -- | -- | -- | --
-POST | /api/auth/register | ចុះឈ្មោះគណនីថ្មី | { "username": "...", "password": "..." } | 201 Created
-POST | /api/auth/login | ចូលប្រើប្រាស់ប្រព័ន្ធ | { "username": "...", "password": "..." } | 200 OK (Token/Session)
+# 3. RESTful API Documentation
 
-</body></html><!--EndFragment-->
-</body>
-</html>
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h3 data-path-to-node="6" class="" style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">3.2. Books Endpoints (<code data-path-to-node="6" data-index-in-node="22" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;">/api/books</code>)</h3>
-Method | Endpoint | Description | Request Body / Query | Response
--- | -- | -- | -- | --
-GET | /api/books | ទាញយកបញ្ជីសៀវភៅទាំងអស់ | ?category=...&search=... | 200 OK (Array of books)
-GET | /api/books/:id | ទាញយកព័ត៌មានសៀវភៅតាម ID | None | 200 OK (Book object)
-POST | /api/books | បញ្ចូលសៀវភៅថ្មី | { "title", "author", "category", "drive_link", "cover_image" } | 201 Created
-PUT | /api/books/:id | កែប្រែព័ត៌មានសៀវភៅ | { "title", "author", ... } | 200 OK
-DELETE | /api/books/:id | លុបសៀវភៅចេញពីប្រព័ន្ធ | None | 200 OK / 204 No Content
-PATCH | /api/books/:id/view | បង្កើនចំនួន Views ពេលមានអ្នកអាន | None | 200 OK
+## 3.1. Auth Endpoints (`/api/auth`)
 
-</body></html><!--EndFragment-->
-</body>
-</html>
+| Method | Endpoint | Description | Request Body | Response |
+| :--- | :--- | :--- | :--- | :--- |
+| `POST` | `/api/auth/register` | ចុះឈ្មោះគណនីថ្មី | `{ "username": "...", "password": "..." }` | `201 Created` |
+| `POST` | `/api/auth/login` | ចូលប្រើប្រាស់ប្រព័ន្ធ | `{ "username": "...", "password": "..." }` | `200 OK` (Token/Session) |
+
+---
+
+## 3.2. Books Endpoints (`/api/books`)
+
+| Method | Endpoint | Description | Request Body / Query | Response |
+| :--- | :--- | :--- | :--- | :--- |
+| `GET` | `/api/books` | ទាញយកបញ្ជីសៀវភៅទាំងអស់ | `?category=...&search=...` | `200 OK` (Array of books) |
+| `GET` | `/api/books/:id` | ទាញយកព័ត៌មានសៀវភៅតាម ID | None | `200 OK` (Book object) |
+| `POST` | `/api/books` | បញ្ចូលសៀវភៅថ្មី | `{ "title", "author", "category", "drive_link", "cover_image" }` | `201 Created` |
+| `PUT` | `/api/books/:id` | កែប្រែព័ត៌មានសៀវភៅ | `{ "title", "author", ... }` | `200 OK` |
+| `DELETE` | `/api/books/:id` | លុបសៀវភៅចេញពីប្រព័ន្ធ | None | `200 OK` / `204 No Content` |
+| `PATCH` | `/api/books/:id/view` | បង្កើនចំនួន Views ពេលមានអ្នកអាន | None | `200 OK` |
+---
