@@ -16,10 +16,10 @@ Our system is divided into the following core components:
   * **Runtime / Framework:** Node.js (Express.js)
 * **Database & Storage:**
   * **Database:** PostgreSQL (Hosted on Supabase) / MongoDB
-  * **File Storage (PDF Assets):** Google Drive (Cloud Asset Hosting via Shared Link Conversion)
+  * **File Storage (PDF Assets):** Google Drive (Cloud Asset Hosting via Shared Link Conversion)[cite: 1, 2]
 * **DevOps & Tools:**
-  * **Version Control:** Git & GitHub (Branching Strategy & Pull Requests)
-  * **Hosting / Deployment:** Netlify (Frontend) / Render (Backend)
+  * **Version Control:** Git & GitHub (Branching Strategy & Pull Requests)[cite: 1]
+  * **Hosting / Deployment:** Netlify (Frontend)[cite: 1] / Render (Backend)
   * **Containerization:** Docker & Docker Compose (for Local Environment)
 
 ---
@@ -45,9 +45,10 @@ The system architecture follows a Client-Server pattern integrated with various 
 | Database  |   | Cloud Storage |
 |(Supabase) |   | (Google Drive)|
 +-----------+   +---------------+
+```
 3. Architectural Principles
-Decoupled Storage: Large PDF files are stored on Google Drive rather than directly on the server to save server storage space and bandwidth resources.
+Decoupled Storage: Large PDF files are stored on Google Drive rather than directly on the server to save server storage space and bandwidth resources[cite: 1, 2].
 
 RESTful API Standard: Communication between the frontend and backend is handled via standard JSON RESTful API endpoints.
 
-Responsive & Modular UI: The frontend is structured into reusable, independent components (such as the PDF Viewer Component) for easier maintenance and scalability.
+Responsive & Modular UI: The frontend is structured into reusable, independent components (such as the PDF Viewer Component) for easier maintenance and scalability[cite: 1, 2].
