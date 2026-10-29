@@ -50,7 +50,7 @@ The system architecture follows a Client-Server pattern integrated with various 
 +-----------------------+     +-------------------------+
 
 
-3. Architectural Principles
+##3. Architectural Principles
 Decoupled Storage: Large PDF files are stored on Google Drive rather than directly on the server to save server storage space and bandwidth resources.
 
 RESTful API Standard: Communication between the frontend and backend is handled via standard JSON RESTful API endpoints.
