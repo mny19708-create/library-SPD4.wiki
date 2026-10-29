@@ -48,6 +48,8 @@ The system architecture follows a Client-Server pattern integrated with various 
 |  (Book Metadata, Users|     |    (Google Drive PDF)   |
 |   & System Records)   |     |    (Embed & Download)   |
 +-----------------------+     +-------------------------+
+
+
 3. Architectural Principles
 Decoupled Storage: Large PDF files are stored on Google Drive rather than directly on the server to save server storage space and bandwidth resources.
 
