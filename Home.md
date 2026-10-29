@@ -6,7 +6,7 @@ Welcome to the **GitHub Wiki** of the **Library Room Booker & Learning Rewards S
 
 ## 📌 1. Project Overview
 
-The **Library Room Booker & Learning Rewards System** is a digital library management system that allows students to book study rooms, search for books, and read books online in **PDF** format. Additionally, the system features a **Learning Rewards** function to grant points and incentives to users who actively read books or utilize the library services.
+The **Library  Learning Rewards System** is a digital library management system that allows students to book study , search for books, and read books online in **PDF** format. Additionally, the system features a **Learning Rewards** function to grant points and incentives to users who actively read books or utilize the library services.
 
 ---
 
