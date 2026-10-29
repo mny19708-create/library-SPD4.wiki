@@ -29,28 +29,23 @@ Our system is divided into the following core components:
 The system architecture follows a Client-Server pattern integrated with various cloud services:
 
 ```text
-+-------------------------------------------------------+
-|                      Client                           |
-|       (Vue.js Frontend / Browser / Mobile App)        |
-+-------------------------------------------------------+
-                           |
-            (HTTP / RESTful API Requests)
-                           v
-+-------------------------------------------------------+
-|                    Backend Server                     |
-|                   (Node.js / Express)                 |
-+-------------------------------------------------------+
-             /                         \
-            /                           \
-           v                             v
-+-----------------------+     +-------------------------+
-|   Database (Supabase) |     |  External Cloud Storage |
-|  (Book Metadata, Users|     |    (Google Drive PDF)   |
-|   & System Records)   |     |    (Embed & Download)   |
-+-----------------------+     +-------------------------+
-
-
-##3. Architectural Principles
++-----------------------+
+|        Client         |
+|  (Vue.js / Mobile)    |
++-----------------------+
+            |
+            v (RESTful API)
++-----------------------+
+|    Backend Server     |
+|    (Node.js/Express)  |
++-----------------------+
+       /           \
+      v             v
++-----------+   +---------------+
+| Database  |   | Cloud Storage |
+|(Supabase) |   | (Google Drive)|
++-----------+   +---------------+
+3. Architectural Principles
 Decoupled Storage: Large PDF files are stored on Google Drive rather than directly on the server to save server storage space and bandwidth resources.
 
 RESTful API Standard: Communication between the frontend and backend is handled via standard JSON RESTful API endpoints.
