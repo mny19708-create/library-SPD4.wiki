@@ -1,33 +1,25 @@
-# Project Overview & Core Features
+<html>
+<body>
+<!--StartFragment--><p dir="ltr"><strong>Ebook Learning Platform</strong> is a web app where users browse ebooks by category, read the PDF online, save favorites, and <strong>earn a certificate after reading a book for the required time</strong>.</p>
 
-# 📌 Project Overview & Core Features
+<blockquote dir="ltr">
+<p dir="ltr">Items marked <strong>(proposed)</strong> are planned and not built yet.</p>
 
-This page summarizes the overview of the **MAKE LIBRARY** project and all core features developed to ensure an efficient digital library management system.
+</blockquote>
 
----
+<hr>
+<h2 dir="ltr">What users can do</h2>
 
-## 1. Project Overview
+<div dir="ltr" bis_skin_checked="1">
+Feature | Description | Status
+-- | -- | --
+Browse by category | Categories with search, icons and "Show more" (8 at a time) | Built
+Search ebooks | Search by ebook title from the home page | Built
+Read online | Open the book PDF from Google Drive inside the site | Proposed
+Favorites | Save books and remove them later | Built
+Reading progress | Track total reading time per book | Proposed
+Certificate | Unlocked when the reading time reaches the book's required minutes, downloadable as PDF | Proposed
 
-**MAKE LIBRARY** is an online digital library management system designed to facilitate the management, searching, and reading of books in **PDF** format. The system provides a modern, attractive, and user-friendly UI/UX for both regular readers (Users) and system administrators (Admins).
-
----
-
-## 2. Core Features & Functionalities
-
-The system is divided into the following key features:
-
-* **📚 Book Management & Gallery:**
-  * Add new books with detailed information (title, author, category, and book cover image as Base64).
-  * View all books neatly arranged in a Book Gallery format.
-  
-* **☁️ Google Drive PDF Integration:**
-  * Securely store and stream PDF files directly from Google Drive Cloud Storage for fast and reliable access.
-
-* **📊 Admin Dashboard & Statistics:**
-  * A general dashboard displaying total book counts, user statistics, view counts, and various data charts.
-  
-* **🔍 Search & Filter System:**
-  * Quickly search for books by title or category.
-
-* **👥 User & Role Management:**
-  * Manage user accounts and assign different system permissions (Admin / Regular User).
+</div><!--EndFragment-->
+</body>
+</html>
