@@ -64,9 +64,9 @@ POST | /api/auth/login | Log in and receive an authentication token
 GET | /api/categories | List all ebook categories
 GET | /api/ebooks | List ebooks (Supports query parameters: ?category_id=, ?search=, ?page=, ?limit=)
 GET | /api/ebooks/:id | Get details for a specific ebook
-GET | /api/me/progress | Get all reading progress records for the current user
-GET | /api/me/progress/:ebook_id | Get reading progress for a specific ebook
-PUT | /api/me/progress/:ebook_id | Update page, seconds, and completion status (Upsert)
+GET | /api/progress | Get all reading progress records for the current user
+GET | /api/progress/:ebook_id | Get reading progress for a specific ebook
+PUT | /api/progress/:ebook_id | Update page, seconds, and completion status (Upsert)
 GET | /api/favorites | List all favorite books for the current user
 POST | /api/favorites | Add a book to favorites ({ "book_id": "..." })
 DELETE | /api/favorites/:book_id | Remove a book from favorites
