@@ -1,4 +1,25 @@
-The Ebook Reading platform allows users to browse ebooks (PDFs hosted on Google Drive), track their reading progress, earn a certificate upon completion, and save their favorite books.Summary of TablesTablePurposecategoriesEbook categories / genresebooksEbook metadata, PDF link, and cover imageusersRegistered user accountsuser_reading_progressPer-user, per-ebook reading state and certificate trackingfavoritesBookmarked/favorite books for each userNote: All primary keys are UUIDs, except favorites.id, which is a serial integer.2. Entity RelationshipsPlaintextcategories 1 ──── * ebooks 1 ──── * user_reading_progress * ──── 1 users
+Markdown# 📚 Database Reference & API Conventions
+
+## 1. Overview
+The Ebook Reading platform allows users to browse ebooks (PDFs hosted on Google Drive), track their reading progress, earn a certificate upon completion, and save their favorite books.
+
+### Summary of Tables
+| Table | Purpose |
+| :--- | :--- |
+| `categories` | Ebook categories / genres |
+| `ebooks` | Ebook metadata, PDF link, and cover image |
+| `users` | Registered user accounts |
+| `user_reading_progress` | Per-user, per-ebook reading state and certificate tracking |
+| `favorites` | Bookmarked/favorite books for each user |
+
+> **Note:** All primary keys are UUIDs, except `favorites.id`, which is a serial integer.
+
+---
+
+## 2. Entity Relationships
+
+```text
+categories 1 ──── * ebooks 1 ──── * user_reading_progress * ──── 1 users
                       │                                              │
                       └──────────── * favorites * ───────────────────┘
 Foreign Key Cascades & Deletion Rulesebooks.category_id → categories.id: ON DELETE SET NULL (The ebook is kept, but its category is cleared to NULL).user_reading_progress.user_id → users.id: ON DELETE CASCADEuser_reading_progress.ebook_id → ebooks.id: ON DELETE CASCADEfavorites.user_id → users.id: ON DELETE CASCADEfavorites.book_id → ebooks.id: ON DELETE CASCADE3. Database Schema (Tables Detail)3.1. categoriesColumnTypeConstraintsDescriptionidUUIDPK, DEFAULT gen_random_uuid()Category IDnameTEXTNOT NULL, UNIQUECategory namedescriptionTEXTOptionalOptional descriptioncreated_atTIMESTAMPTZNOT NULL, DEFAULT now (UTC)Creation timestamp3.2. ebooksColumnTypeConstraintsDescriptionidUUIDPK, DEFAULT gen_random_uuid()Ebook IDtitleTEXTNOT NULLTitle of the ebookdescriptionTEXTOptionalOptional descriptionpdf_urlTEXTNOT NULLGoogle Drive direct link to the PDFcategory_idUUIDFK → categories.idAssociated categoryimage_urlTEXT-Cover image URLestimated_reading_timeINTEGERDEFAULT 0Estimated reading time (in minutes)created_atTIMESTAMPTZNOT NULL, DEFAULT now (UTC)Creation timestamp3.3. usersColumnTypeConstraintsDescriptionidUUIDPK, DEFAULT gen_random_uuid()User IDusernameVARCHAR(100)NOT NULLDisplay nameemailVARCHAR(150)NOT NULL, UNIQUELogin email addresspasswordVARCHAR(255)NOT NULLPassword hash (never plain text)created_atTIMESTAMPDEFAULT CURRENT_TIMESTAMPRegistration timestamp3.4. user_reading_progressColumnTypeConstraintsDescriptionidUUIDPK, DEFAULT gen_random_uuid()Row IDuser_idUUIDFK → users.idReader IDebook_idUUIDFK → ebooks.idEbook being readis_completedBOOLEANDEFAULT FALSEFinished reading statuscertificate_issued_atTIMESTAMPNULL until completedTimestamp when certificate was issuedcurrent_pageINTEGERDEFAULT 0Last page reachedreading_secondsINTEGERDEFAULT 0Total reading time in seconds (source of truth)reading_duration_minutesINTEGERDEFAULT 0Legacy field, kept for compatibilitylast_read_atTIMESTAMPDEFAULT NOW()Last reading activity timestampUnique Constraint: user_ebook_unique (user_id, ebook_id) — Ensures only one progress record exists per user per ebook.3.5. favoritesColumnTypeConstraintsDescriptionidSERIALPKRow IDuser_idUUIDNOT NULL, FK → users.idOwner user IDbook_idUUIDNOT NULL, FK → ebooks.idFavorited ebook IDcreated_atTIMESTAMPDEFAULT CURRENT_TIMESTAMPTimestamp when addedUnique Constraint: unique_user_book (user_id, book_id) — Prevents a user from favoriting the exact same book twice.4. Consolidated SQL Schema (Fresh Database Setup)You can run this complete script safely on a fresh database:SQL-- 1. Categories
